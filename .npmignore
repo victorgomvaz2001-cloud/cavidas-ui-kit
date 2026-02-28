@@ -1,0 +1,24 @@
+# Source
+src/
+
+# Storybook
+.storybook/
+storybook-static/
+
+# Config files
+tsconfig.json
+tsup.config.ts
+*.config.ts
+*.config.js
+
+# Dev files
+.github/
+.vscode/
+*.stories.tsx
+*.stories.ts
+*.stories.mdx
+
+# Misc
+node_modules/
+.DS_Store
+*.log
