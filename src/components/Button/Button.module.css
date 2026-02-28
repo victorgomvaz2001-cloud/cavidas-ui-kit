@@ -1,0 +1,83 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem; /* Extended for loading state — spacing between Spinner and text */
+  border-radius: 30px;
+  font-family: var(--ui-font-family, 'Inter', sans-serif);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  line-height: 1;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sm { padding: 6px 12px; font-size: 13px; }
+.md { padding: 8px 16px; font-size: 14px; }
+.lg { padding: 12px 24px; font-size: 16px; }
+
+.primary {
+  background: var(--ui-color-primary);
+  color: #fff;
+}
+.primary:hover:not(:disabled) { background: var(--ui-color-primary-hover); }
+
+.secondary {
+  background: var(--ui-color-secondary);
+  color: var(--ui-color-primary);
+}
+.secondary:hover:not(:disabled) { background: var(--ui-color-secondary-hover); }
+
+.outline {
+  background: transparent;
+  color: var(--ui-color-primary);
+  border-color: var(--ui-color-primary);
+}
+.outline:hover:not(:disabled) { background: var(--ui-color-secondary-light); }
+
+.outlineSecondary {
+  background: transparent;
+  color: var(--ui-color-secondary-hover);
+  border-color: var(--ui-color-secondary);
+}
+.outlineSecondary:hover:not(:disabled) { 
+  background: var(--ui-color-secondary-light);
+  color: var(--ui-color-primary);
+}
+
+.ghost {
+  background: transparent;
+  color: #374151;
+}
+
+.glass {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.glass:hover:not(:disabled) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+}
+
+/* ── Icon-only ghost button — light/dark theme aware ─────────────────────── */
+.iconGhost {
+  background: transparent;
+  color: var(--color-fg, #1a2517);
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.iconGhost:hover:not(:disabled) {
+  background: var(--color-border, rgba(26, 37, 23, 0.12));
+}
+
+/* Override horizontal padding from size classes — equal on all sides */
+.iconGhost.sm { padding: 6px; }
+.iconGhost.md { padding: 8px; }
+.iconGhost.lg { padding: 10px; }

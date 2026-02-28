@@ -1,0 +1,169 @@
+/* ── Wrapper ───────────────────────────────────────────────────────────── */
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+}
+
+/* ── Action & Trigger shared base ─────────────────────────────────────── */
+.action,
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ui-font-family, 'Inter', sans-serif);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  border: 1px solid transparent;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.action:disabled,
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.action { border-radius: 30px 0 0 30px; }
+.trigger { border-radius: 0 30px 30px 0; }
+
+/* ── Sizes ─────────────────────────────────────────────────────────────── */
+.action.sm { padding: 6px 12px;  font-size: 13px; }
+.action.md { padding: 8px 16px;  font-size: 14px; }
+.action.lg { padding: 12px 24px; font-size: 16px; }
+
+/* Trigger is icon-only so it gets tighter horizontal padding */
+.trigger.sm { padding: 6px 9px;  font-size: 13px; }
+.trigger.md { padding: 8px 11px; font-size: 14px; }
+.trigger.lg { padding: 12px 14px; font-size: 16px; }
+
+/* ── Primary ───────────────────────────────────────────────────────────── */
+.action.primary,
+.trigger.primary {
+  background: var(--ui-color-primary);
+  color: #fff;
+}
+.action.primary:hover:not(:disabled),
+.trigger.primary:hover:not(:disabled) {
+  background: var(--ui-color-primary-hover);
+}
+.divider_primary { background: rgba(255, 255, 255, 0.22); }
+
+/* ── Secondary ─────────────────────────────────────────────────────────── */
+.action.secondary,
+.trigger.secondary {
+  background: var(--ui-color-secondary);
+  color: var(--ui-color-primary);
+}
+.action.secondary:hover:not(:disabled),
+.trigger.secondary:hover:not(:disabled) {
+  background: var(--ui-color-secondary-hover);
+}
+.divider_secondary { background: rgba(26, 37, 23, 0.18); }
+
+/* ── Outline ───────────────────────────────────────────────────────────── */
+.action.outline,
+.trigger.outline {
+  background: transparent;
+  color: var(--ui-color-primary);
+  border-color: var(--ui-color-primary);
+}
+/* Remove inner borders at junction so the divider element acts as the separator */
+.action.outline { border-right: none; }
+.trigger.outline { border-left: none; }
+
+.action.outline:hover:not(:disabled),
+.trigger.outline:hover:not(:disabled) {
+  background: var(--ui-color-secondary-light);
+}
+.divider_outline {
+  background: var(--ui-color-primary);
+  opacity: 0.35;
+}
+
+/* ── Ghost ─────────────────────────────────────────────────────────────── */
+.action.ghost,
+.trigger.ghost {
+  background: transparent;
+  color: #374151;
+}
+.action.ghost:hover:not(:disabled),
+.trigger.ghost:hover:not(:disabled) {
+  background: rgba(55, 65, 81, 0.07);
+}
+.divider_ghost { background: #d1d5db; }
+
+/* ── Divider ───────────────────────────────────────────────────────────── */
+.divider {
+  width: 1px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+/* ── Chevron icon ──────────────────────────────────────────────────────── */
+.chevron {
+  transition: transform 0.15s ease;
+}
+.chevronOpen {
+  transition: transform 0.15s ease;
+  transform: rotate(180deg);
+}
+
+/* ── Dropdown menu ─────────────────────────────────────────────────────── */
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 160px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.10),
+    0 2px 4px  rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+  overflow: hidden;
+  animation: menuIn 0.12s ease-out;
+}
+
+@keyframes menuIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ── Menu items ────────────────────────────────────────────────────────── */
+.menuItem {
+  display: block;
+  width: 100%;
+  padding: 9px 14px;
+  text-align: left;
+  font-family: var(--ui-font-family, 'Inter', sans-serif);
+  font-size: 14px;
+  font-weight: 400;
+  color: #111827;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.menuItem + .menuItem {
+  border-top: 1px solid #f3f4f6;
+}
+
+.menuItem:hover:not(:disabled) {
+  background: var(--ui-color-secondary-light, #eef4ec);
+}
+
+.menuItem:focus-visible {
+  outline: 2px solid var(--ui-color-secondary, #acc8a2);
+  outline-offset: -2px;
+  background: var(--ui-color-secondary-light, #eef4ec);
+}
+
+.menuItem:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

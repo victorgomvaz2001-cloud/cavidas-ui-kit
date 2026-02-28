@@ -1,0 +1,4 @@
+.root {
+  width: 100%;
+  font-family: var(--ui-font-family, 'Inter', sans-serif);
+}

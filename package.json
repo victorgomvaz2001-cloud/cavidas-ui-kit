@@ -1,6 +1,6 @@
 {
   "name": "cavidas-ui-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Cavidas UI Kit - Component library for Next.js",
   "keywords": [
     "ui-kit",
@@ -31,6 +31,17 @@
     "build-storybook": "storybook build",
     "lint": "tsc --noEmit",
     "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.0.0",
+    "@tiptap/extension-image": "^3.0.0",
+    "@tiptap/extension-placeholder": "^3.0.0",
+    "@tiptap/extension-underline": "^3.0.0",
+    "@tiptap/extension-youtube": "^3.0.0",
+    "@tiptap/react": "^3.0.0",
+    "@tiptap/starter-kit": "^3.0.0",
+    "next-intl": "^4.0.0",
+    "recharts": "^3.0.0"
   },
   "peerDependencies": {
     "next": ">=13.0.0",

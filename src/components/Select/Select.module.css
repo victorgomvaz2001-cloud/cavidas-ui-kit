@@ -1,0 +1,258 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--ui-font-family, 'Inter', sans-serif);
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.control {
+  position: relative;
+}
+
+/* Trigger button */
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  text-align: left;
+  font-family: inherit;
+}
+
+.trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.sm {
+  padding: 6px 10px;
+  font-size: 13px;
+  min-height: 32px;
+}
+
+.md {
+  padding: 8px 12px;
+  font-size: 14px;
+  min-height: 40px;
+}
+
+.lg {
+  padding: 10px 16px;
+  font-size: 16px;
+  min-height: 48px;
+}
+
+/* Variants */
+.outline {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111827;
+}
+
+.outline:hover:not(:disabled) {
+  border-color: #9ca3af;
+}
+
+.outline:focus,
+.outline.triggerOpen {
+  border-color: var(--ui-color-secondary);
+  box-shadow: 0 0 0 3px var(--ui-color-secondary-30);
+  outline: none;
+}
+
+.filled {
+  border: 1px solid transparent;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.filled:hover:not(:disabled) {
+  background: #e5e7eb;
+}
+
+.filled:focus,
+.filled.triggerOpen {
+  border-color: var(--ui-color-secondary);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--ui-color-secondary-30);
+  outline: none;
+}
+
+/* Error state */
+.triggerError {
+  border-color: #ef4444 !important;
+  box-shadow: none !important;
+}
+
+.triggerError:focus,
+.triggerError.triggerOpen {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Trigger value area (icon + text) */
+.triggerValue {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  font-size: 1.1em;
+}
+
+.valueText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #111827;
+}
+
+.placeholderText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #9ca3af;
+}
+
+/* Chevron icon */
+.chevron {
+  flex-shrink: 0;
+  color: #6b7280;
+  transition: transform 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Dropdown listbox */
+.listbox {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 1000;
+  list-style: none;
+  padding: 4px;
+  margin: 0;
+  animation: listboxEnter 0.1s ease-out;
+}
+
+@keyframes listboxEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Option */
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.1s;
+  font-size: 14px;
+  color: #111827;
+  gap: 8px;
+  user-select: none;
+}
+
+.option:hover,
+.optionFocused {
+  background: #f3f4f6;
+}
+
+.optionSelected {
+  background: var(--ui-color-secondary-12);
+  color: var(--ui-color-primary);
+  font-weight: 500;
+}
+
+.optionSelected.optionFocused,
+.optionSelected:hover {
+  background: var(--ui-color-secondary-30);
+}
+
+.optionLabel {
+  flex: 1;
+}
+
+.checkIcon {
+  color: var(--ui-color-secondary, #22c55e);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Error message */
+.error {
+  font-size: 13px;
+  color: #ef4444;
+}
+
+/* Compact variant: auto-width, no checkmark — for inline selectors */
+.wrapperCompact {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--ui-font-family, 'Inter', sans-serif);
+}
+
+.triggerCompact {
+  width: auto;
+  white-space: nowrap;
+}
+
+.listboxCompact {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 1000;
+  list-style: none;
+  padding: 4px;
+  margin: 0;
+  animation: listboxEnter 0.1s ease-out;
+}

@@ -1,0 +1,87 @@
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-family: var(--ui-font-family, 'Inter', sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Status colors — Chakra-style subtle variant */
+.info {
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+}
+
+.success {
+  background-color: var(--ui-color-tertiary-light);
+  color: var(--ui-color-primary);
+}
+
+.warning {
+  background-color: #fefcbf;
+  color: #975a16;
+}
+
+.error {
+  background-color: #fed7d7;
+  color: #c53030;
+}
+
+/* Icon */
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Content area */
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.description {
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.title + .description {
+  margin-top: 2px;
+}
+
+/* Close button */
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  padding: 2px;
+  border-radius: 4px;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.closeButton:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.06);
+}
